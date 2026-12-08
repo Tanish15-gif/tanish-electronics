@@ -40,8 +40,6 @@ using Microsoft.AspNetCore.SignalR;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.ClearProviders();
-
 builder.Logging.AddSimpleConsole(options =>
 {
     options.SingleLine = true;

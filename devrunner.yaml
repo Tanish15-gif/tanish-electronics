@@ -1,0 +1,10 @@
+version: 1
+services:
+  backend:
+    workingDirectory: "./Backend/TanishElectronics.Api"
+    command: dotnet
+    args: [run]
+  frontend:
+    workingDirectory: "./Frontend/tanish-electronics-web"
+    command: npm
+    args: [run, dev]
