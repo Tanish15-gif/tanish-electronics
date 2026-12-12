@@ -1,0 +1,42 @@
+services:
+  api: 
+    build:
+      context: ./Backend/TanishElectronics.Api
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5229:5229"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    env_file:
+      - ./Backend/TanishElectronics.Api/.env
+    depends_on:
+      - db
+
+    
+  web:
+    build:
+      context: ./Frontend/tanish-electronics-web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID}
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    ports:
+      - "127.0.0.1:14333:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+volumes:
+  sqlserver_data:
+    external: true
+    name: tanishelectronicsapi_sqlserver_data
